@@ -1,0 +1,36 @@
+name: Source checks
+on:
+  push:
+  pull_request:
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.10.5"
+      - run: terraform init -backend=false
+      - run: terraform validate
+      - run: terraform -chdir=bootstrap init
+      - run: terraform -chdir=bootstrap validate
+  app:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r Django/requirements.txt
+      - run: DJANGO_DEBUG=true python Django/app/manage.py check
+      - run: DJANGO_DEBUG=true python Django/app/manage.py test config
+        working-directory: .
+  helm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/setup-helm@v4
+        with:
+          version: "v3.17.3"
+      - run: helm lint charts/django-app
+      - run: helm lint modules/argo_cd/charts
