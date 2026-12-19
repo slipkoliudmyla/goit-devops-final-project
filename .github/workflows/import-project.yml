@@ -1,0 +1,28 @@
+name: Import prepared DevOps source
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import-project:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify source and publish final-project branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git bundle verify final_DevOps_Liudmyla_Slipko.bundle
+          git fetch ./final_DevOps_Liudmyla_Slipko.bundle refs/heads/final-project:refs/heads/prepared-source
+          test "$(git rev-parse prepared-source)" = 35ecd2764a4c434327095c4aaccb3eac34557971
+          export GIT_INDEX_FILE="$RUNNER_TEMP/project-import-index"
+          git read-tree prepared-source
+          # Workflow definitions are added separately through the repository UI.
+          git update-index --force-remove -- .github/workflows/checks.yml
+          tree=$(git write-tree)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          commit=$(git commit-tree "$tree" -m 'Publish GoIT DevOps project source')
+          git ls-tree -r --name-only "$commit"
+          git push origin "$commit:refs/heads/final-project"
