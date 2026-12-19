@@ -1,0 +1,38 @@
+fullnameOverride: monitoring
+grafana:
+  enabled: true
+  fullnameOverride: grafana
+  service:
+    type: ClusterIP
+    port: 80
+  # Chart generates a random admin password in the grafana Secret.
+  adminPassword: ""
+  defaultDashboardsEnabled: true
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+prometheus:
+  prometheusSpec:
+    retention: 2d
+    serviceMonitorSelectorNilUsesHelmValues: false
+    serviceMonitorNamespaceSelector: {}
+    resources:
+      requests:
+        cpu: 150m
+        memory: 384Mi
+      limits:
+        memory: 2Gi
+    externalLabels:
+      environment: training
+# Managed EKS control-plane components are not directly scrapeable.
+kubeEtcd:
+  enabled: false
+kubeControllerManager:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeProxy:
+  enabled: false
+alertmanager:
+  enabled: true

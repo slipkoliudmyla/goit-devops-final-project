@@ -1,0 +1,25 @@
+controller:
+  serviceType: ClusterIP
+  admin:
+    createSecret: true
+  numExecutors: 0
+  resources:
+    requests:
+      cpu: "250m"
+      memory: "768Mi"
+    limits:
+      cpu: "1500m"
+      memory: "2Gi"
+  JCasC:
+    defaultConfig: true
+  # The chart default plugin set includes kubernetes, workflow-aggregator,
+  # git and configuration-as-code together with their dependencies.
+agent:
+  enabled: true
+  namespace: jenkins
+persistence:
+  enabled: true
+  storageClass: jenkins-gp3
+  size: 10Gi
+rbac:
+  create: true

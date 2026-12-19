@@ -1,0 +1,4 @@
+applications: []
+# Public repositories require no Secret. For private GitHub repos create the
+# repository Secret via kubectl or Argo CD UI, NOT by committing credentials.
+repositories: []

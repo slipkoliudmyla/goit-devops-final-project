@@ -1,0 +1,5 @@
+apiVersion: v2
+name: project-applications
+description: Declarative Argo CD Applications and optional repository credentials
+type: application
+version: 0.1.0

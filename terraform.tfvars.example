@@ -1,0 +1,11 @@
+aws_region = "eu-central-1"
+project_name = "goit-devops-final"
+admin_cidr = "203.0.113.10/32" # replace with YOUR trusted public IP before apply
+node_instance_type = "t3.medium"
+node_desired_size = 3
+database_type = "rds"
+db_instance_class = "db.t3.micro"
+deploy_platform = false
+deploy_application = false
+git_repo_url = "" # set after GitHub repository is created
+git_branch = "final-project"
